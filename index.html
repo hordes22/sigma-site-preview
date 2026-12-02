@@ -40,6 +40,7 @@ window.__ymCounter=109868133;
 if(/iPhone|iPad|iPod|Macintosh/i.test(u))o="ios";
 else if(/Android/i.test(u))o="android";
 else if(/Windows/i.test(u))o="windows";
+var q=/[?&]os=(android|ios|windows)/.exec(location.search);if(q)o=q[1];
 document.documentElement.setAttribute("data-os",o)})();
 </script>
 
