@@ -205,6 +205,22 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
 .feats h3 small{font:500 12.5px/1 var(--mono);color:var(--blue);margin-right:10px;vertical-align:.5em;text-transform:none}
 .feats p{margin-top:8px;color:var(--muted);font-size:16px;max-width:30em}
 
+/* Оценка и отзывы Google Play */
+.gp{display:inline-flex;align-items:center;gap:8px;justify-self:start;height:36px;padding:0 14px;border-radius:18px;background:var(--ink);color:#fff;font:500 13px/1 var(--mono)}
+.gp svg{width:14px;height:14px}
+.gp b{font-weight:600}
+.gp i{font-style:normal;color:var(--lime);letter-spacing:1px;font-family:"Segoe UI Symbol",Arial,sans-serif}
+.gp:hover{background:#000}
+.hero:not(.on) .gp,.fin .gp{background:var(--ink-2)}
+.fin .gp{justify-self:center}
+.stars{margin-top:6px;font:400 clamp(30px,8vw,44px)/1 "Segoe UI Symbol",Arial,sans-serif;letter-spacing:4px;color:var(--blue)}
+.revs{display:grid;margin-top:32px}
+.revs li{display:flex;flex-direction:column;gap:14px;padding:20px 0;border-top:2px solid var(--ink)}
+.revs p{font-size:20px;line-height:1.35;font-weight:500}
+.revs span{margin-top:auto;color:var(--muted)}
+.more{display:inline-block;margin-top:20px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.more:hover{color:var(--blue)}
+
 /* Цена */
 .one-rub > *{min-width:0}
 .one-rub{display:grid;gap:8px;margin-top:8px}
@@ -260,6 +276,8 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
   .plat span{font-size:14px}
   html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-p=windows] em,html[data-os=ios] .plat[data-p=ios] em{display:inline-block;margin:0 0 0 14px}
   .plat svg{width:56px;height:56px}
+  .revs{grid-template-columns:repeat(3,1fr);column-gap:40px}
+  .revs p{font-size:22px}
   .feats{grid-template-columns:1fr 1fr;column-gap:40px}
   .feats h3{font-size:42px}
   .plans{grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
@@ -321,6 +339,7 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
       <a class="logo" href="#hero" aria-label="Sigma"><svg viewBox="0 0 180 39"><use href="#wm"/></svg></a>
       <div class="bar-r">
         <a class="hide-m" href="#apps">Приложения</a>
+        <a class="hide-m" href="#reviews">Отзывы</a>
         <a class="hide-m" href="#pricing">Тарифы</a>
         <a href="https://lk.sigma-network.org/" target="_blank" rel="noopener" data-ym-goal="lk_login_click">Войти</a>
       </div>
@@ -350,14 +369,15 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
       <div class="go">
         <div class="one">
           <a class="btn b-white" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать в Google Play</a>
-          <a class="btn b-white" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
-          <a class="btn b-white" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+          <a class="btn b-white" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+          <a class="btn b-white" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
         </div>
         <p class="note mono">7 дней за 1 ₽ · дальше от 147 ₽ в месяц</p>
+        <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b>5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
         <p class="alt"><span>Другое устройство:</span>
           <a data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">Android</a>
-          <a data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Windows</a>
-          <a data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">iPhone</a>
+          <a data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Windows</a>
+          <a data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">iPhone</a>
         </p>
       </div>
     </div>
@@ -365,9 +385,9 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
 </header>
 
 <!-- Лента: масштаб сети -->
-<div class="tape" aria-label="Шифрование, свои серверы: более 100 в 50 странах, 170 000 пользователей">
+<div class="tape" aria-label="Шифрование, свои серверы: более 100 в 50 странах, 225 000 пользователей">
   <div aria-hidden="true">
-    Шифрование<i>✦</i>Свои серверы<i>✦</i>100+ серверов<i>✦</i>50 стран<i>✦</i>170 000 пользователей<i>✦</i>Нидерланды<i>✦</i>Германия<i>✦</i>Финляндия<i>✦</i>Польша<i>✦</i>США<i>✦</i>Япония<i>✦</i>Сингапур<i>✦</i>Турция<i>✦</i>Швейцария<i>✦</i>Бразилия<i>✦</i>Шифрование<i>✦</i>Свои серверы<i>✦</i>100+ серверов<i>✦</i>50 стран<i>✦</i>170 000 пользователей<i>✦</i>Нидерланды<i>✦</i>Германия<i>✦</i>Финляндия<i>✦</i>Польша<i>✦</i>США<i>✦</i>Япония<i>✦</i>Сингапур<i>✦</i>Турция<i>✦</i>Швейцария<i>✦</i>Бразилия<i>✦</i>
+    Шифрование<i>✦</i>Свои серверы<i>✦</i>100+ серверов<i>✦</i>50 стран<i>✦</i>225 000 пользователей<i>✦</i>Нидерланды<i>✦</i>Германия<i>✦</i>Финляндия<i>✦</i>Польша<i>✦</i>США<i>✦</i>Япония<i>✦</i>Сингапур<i>✦</i>Турция<i>✦</i>Швейцария<i>✦</i>Бразилия<i>✦</i>Шифрование<i>✦</i>Свои серверы<i>✦</i>100+ серверов<i>✦</i>50 стран<i>✦</i>225 000 пользователей<i>✦</i>Нидерланды<i>✦</i>Германия<i>✦</i>Финляндия<i>✦</i>Польша<i>✦</i>США<i>✦</i>Япония<i>✦</i>Сингапур<i>✦</i>Турция<i>✦</i>Швейцария<i>✦</i>Бразилия<i>✦</i>
   </div>
 </div>
 
@@ -419,7 +439,7 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
     <p class="tag mono">Как это устроено</p>
     <h2 class="disp" data-fit>Минута,<br>и готово</h2>
     <ol class="steps">
-      <li><h3>Начните</h3><p>Android: приложение из Google Play. Windows и iPhone: тест за 1 ₽, приложение и инструкция ждут в личном кабинете.</p></li>
+      <li><h3>Начните</h3><p>Android и Android TV: приложение из Google Play. Windows и iPhone: тест за 1 ₽, приложение и инструкция ждут в личном кабинете.</p></li>
       <li><h3>Войдите</h3><p>Один аккаунт на телефон, компьютер и телевизор. Первые 7 дней стоят 1 ₽.</p></li>
       <li><h3>Включите</h3><p>Один переключатель. Соединение зашифровано, лучший сервер приложение выберет само.</p></li>
     </ol>
@@ -435,14 +455,14 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
       <a class="plat" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">
         <b>Android<em>ваше устройство</em></b><span>Google Play · Android 8 и новее</span><svg viewBox="0 0 24 24"><use href="#i-out"/></svg>
       </a>
-      <a class="plat" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">
+      <a class="plat" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">
         <b>Windows<em>ваше устройство</em></b><span>Тест за 1 ₽ · приложение ждёт в личном кабинете</span><svg viewBox="0 0 24 24"><use href="#i-out"/></svg>
       </a>
-      <a class="plat" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">
+      <a class="plat" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">
         <b>iPhone<em>ваше устройство</em></b><span>Тест за 1 ₽ · инструкция ждёт в личном кабинете</span><svg viewBox="0 0 24 24"><use href="#i-out"/></svg>
       </a>
-      <a class="plat" href="https://connect.sigma-network.org/sigma.apk" data-ym-goal="download_android">
-        <b>Android TV</b><span>APK · вход по коду с экрана, без пароля</span><svg viewBox="0 0 24 24"><use href="#i-down"/></svg>
+      <a class="plat" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">
+        <b>Android TV</b><span>Google Play · вход по коду с экрана, без пароля</span><svg viewBox="0 0 24 24"><use href="#i-out"/></svg>
       </a>
     </div>
     <p class="plats-note">Аккаунт один на все устройства.</p>
@@ -465,6 +485,21 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
   </div>
 </section>
 
+<!-- Отзывы из Google Play -->
+<section class="sec paper" id="reviews">
+  <div class="wrap">
+    <p class="tag mono">Отзывы из Google Play</p>
+    <h2 class="disp" data-fit>5,0 в Google Play</h2>
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <ul class="revs">
+      <li><p>«Топ приложение, топ сервис, топ цена. Лучше ничего не находил 🔥»</p><span class="mono">Ансар Ибахиев · 1 декабря 2026</span></li>
+      <li><p>«Отличный сервис. Большой выбор локаций. БС, ИИ, Ютуб, ТГ и прочее.»</p><span class="mono">Владимир Т (Vovii) · 30 ноября 2026</span></li>
+      <li><p>«Отличный сервис, быстро и стабильно работает!»</p><span class="mono">Mac Millan · 19 ноября 2026</span></li>
+    </ul>
+    <a class="more" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">Все отзывы в Google Play</a>
+  </div>
+</section>
+
 <!-- Цена -->
 <section class="sec blue" id="pricing">
   <div class="wrap">
@@ -472,11 +507,12 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
     <div class="one-rub">
       <div class="n disp" data-fit>1&nbsp;₽</div>
       <div class="t">Первая неделя</div>
+      <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b>5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
       <p>Семь дней полного доступа: все серверы, все устройства. Понравится, выберете тариф в приложении.</p>
       <div class="one">
         <a class="btn b-lime" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Начать в Google Play</a>
-        <a class="btn b-lime" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
-        <a class="btn b-lime" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+        <a class="btn b-lime" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+        <a class="btn b-lime" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
       </div>
     </div>
 
@@ -519,24 +555,24 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
     <div class="go">
       <div class="one">
         <a class="btn b-white" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать в Google Play</a>
-        <a class="btn b-white" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
-        <a class="btn b-white" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+        <a class="btn b-white" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+        <a class="btn b-white" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
       </div>
       <p class="note mono">7 дней за 1 ₽</p>
+      <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b>5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
     </div>
 
     <footer class="foot">
       <a class="logo" href="#hero" aria-label="Sigma"><svg viewBox="0 0 180 39"><use href="#wm"/></svg></a>
       <nav aria-label="Скачать">
         <h4>Скачать</h4>
-        <a href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">Google Play</a>
+        <a href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">Google Play (Android и ТВ)</a>
         <a href="https://lk.sigma-network.org/download/windows" data-ym-goal="download_windows">Windows</a>
-        <a href="https://connect.sigma-network.org/sigma.apk" data-ym-goal="download_android">Android TV (APK)</a>
       </nav>
       <nav aria-label="Аккаунт">
         <h4>Аккаунт</h4>
         <a href="https://lk.sigma-network.org/" target="_blank" rel="noopener" data-ym-goal="lk_login_click">Личный кабинет</a>
-        <a href="https://lk.sigma-network.org/l/start" target="_blank" rel="noopener" data-ym-goal="lk_register_click">Регистрация по почте</a>
+        <a href="https://vps-hoster.top/oformlenie/" target="_blank" rel="noopener" data-ym-goal="lk_register_click">Регистрация по почте</a>
       </nav>
       <nav aria-label="Telegram">
         <h4>Telegram</h4>
@@ -553,8 +589,8 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
 <!-- Нижняя панель (только телефон): одна кнопка под устройство -->
 <div class="dock one" id="dock">
   <a class="btn b-lime" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать за 1 ₽</a>
-  <a class="btn b-lime" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
-  <a class="btn b-lime" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+  <a class="btn b-lime" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+  <a class="btn b-lime" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
 </div>
 
 <script>
