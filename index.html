@@ -626,13 +626,11 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
   else{set(false);setTimeout(function(){if(!touched)set(true)},3500)}
 
   /* ── Город посетителя в строке «Ваш адрес» (по IP, сам адрес не показываем) ── */
-  var geo=document.getElementById("geo"),GK="geo_city";
-  function city(c){if(typeof c==="string"&&c&&c.length<28)geo.textContent="виден: "+c}
-  try{city(sessionStorage.getItem(GK))}catch(e){}
-  if(geo.textContent==="виден всем")
-    fetch("https://api.sypexgeo.net/json/").then(function(r){return r.json()}).then(function(j){
-      var c=j&&j.city&&j.city.name_ru;if(!c)return;city(c);try{sessionStorage.setItem(GK,c)}catch(e){}
-    }).catch(function(){});
+  var geo=document.getElementById("geo");
+  // без кеша: город спрашиваем при каждой загрузке, иначе после смены сервера показывался бы старый
+  fetch("https://api.sypexgeo.net/json/",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    var c=j&&j.city&&j.city.name_ru;if(typeof c==="string"&&c&&c.length<28)geo.textContent="виден: "+c;
+  }).catch(function(){});
 
   /* ── Крупные надписи подгоняются под ширину: data-fit="N" растягивает до N px, пустой только ужимает ── */
   function fit(){
