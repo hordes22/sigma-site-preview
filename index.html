@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ru" data-os="android">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sigma — интернет без границ. VPS-приложение для Android, Windows и iPhone</title>
+<meta name="description" content="Sigma шифрует соединение и выводит в сеть через свои серверы в 50 странах. Нейросети, игры и видео работают одним переключателем. Тест 7 дней за 1 ₽.">
+<meta property="og:title" content="Sigma — интернет без границ">
+<meta property="og:description" content="Защищённое соединение через свои серверы в 50 странах. Тест 7 дней за 1 ₽.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="android-icon-512x512.png">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="android-icon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2A63FF">
+<link rel="preload" href="fonts/sofia-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Yandex.Metrika counter -->
+<script>
+if(!/github\.io$/.test(location.hostname)){
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=109868133","ym");
+ym(109868133,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+window.__ymCounter=109868133;
+}
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109868133" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<script>
+/* Устройство посетителя решает, какая кнопка главная: Android → Google Play, Windows и iPhone/Mac → страница теста за 1 ₽ */
+(function(){var u=navigator.userAgent,o="android";
+if(/iPhone|iPad|iPod|Macintosh/i.test(u))o="ios";
+else if(/Android/i.test(u))o="android";
+else if(/Windows/i.test(u))o="windows";
+document.documentElement.setAttribute("data-os",o)})();
+</script>
+
+<style>
+/* ═══ Шрифты (лежат в /fonts, без внешних запросов) ═══ */
+@font-face{font-family:Sofia;src:url(fonts/sofia-cyrillic.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Sofia;src:url(fonts/sofia-latin.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2191,U+2193,U+2212}
+@font-face{font-family:Onest;src:url(fonts/onest-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-lat.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Onest;src:url(fonts/onest-latext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20BD} /* только знак ₽ */
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jbm-cyr.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jbm-lat.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2191,U+2193}
+
+/* ═══ Токены: четыре плоских цвета, без градиентов ═══ */
+:root{
+  --ink:#0A0D13; --paper:#F2F4F8; --blue:#2A63FF; --lime:#C6FF3A; --red:#FF6B5E;
+  --ink-2:#1A202C; --dim:#8A93A6; --muted:#586174;
+  --disp:Sofia,"Arial Narrow",Impact,sans-serif;
+  --sans:Onest,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace;
+  --ease:cubic-bezier(.3,.7,.2,1);
+  --pad:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.5 var(--sans);color:var(--ink);background:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+svg{flex:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+.mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.02em}
+.disp{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+
+/* ═══ Кнопки ═══ */
+.btn{max-width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 28px;border-radius:30px;border:0;cursor:pointer;font:600 18px/1.1 var(--sans);text-align:center;transition:transform .15s var(--ease),background .15s,color .15s}
+.btn svg{width:20px;height:20px}
+.btn:active{transform:scale(.97)}
+.b-white{background:#fff;color:var(--ink)}
+.b-white:hover{background:var(--lime)}
+.b-lime{background:var(--lime);color:var(--ink)}
+.b-lime:hover{background:#fff}
+/* из трёх платформенных ссылок показываем только ту, что совпала с устройством */
+.one > [data-p]{display:none}
+html[data-os=android] .one > [data-p=android],html[data-os=windows] .one > [data-p=windows],html[data-os=ios] .one > [data-p=ios]{display:flex}
+/* а в строке «другое устройство» наоборот прячем совпавшую */
+html[data-os=android] .alt [data-p=android],html[data-os=windows] .alt [data-p=windows],html[data-os=ios] .alt [data-p=ios]{display:none}
+.alt{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13px/1.4 var(--mono)}
+.alt a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.alt a:hover{color:var(--lime)}
+
+/* ═══ Первый экран: выключено → включено ═══ */
+.hero{background:var(--ink);color:#fff;transition:background .9s var(--ease)}
+.hero.on{background:var(--blue)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo svg{display:block;height:22px;width:auto}
+.bar-r{display:flex;align-items:center;gap:22px;font-weight:500;font-size:15px}
+.bar-r a:hover{color:var(--lime)}
+.bar-r .hide-m{display:none}
+
+.hero-grid{display:grid;gap:22px;padding:14px 0 36px}
+.kick{color:var(--dim);transition:color .4s}
+.hero.on .kick{color:#fff}
+.hero-grid > *{min-width:0}
+[data-fit]{white-space:nowrap}
+h1{display:grid;justify-content:start;font-size:clamp(56px,19vw,116px);padding-top:.1em}
+.swap{display:grid}
+.swap > *{grid-area:1/1;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.w-off{color:var(--red);text-decoration:line-through;text-decoration-thickness:.07em}
+.w-on{color:var(--lime);opacity:0;transform:translateY(.15em)}
+.hero.on .w-off{opacity:0;transform:translateY(-.15em)}
+.hero.on .w-on{opacity:1;transform:none}
+.lede{display:none;max-width:30em;font-size:19px;line-height:1.45;color:rgba(255,255,255,.82)}
+
+/* панель проверки: список сервисов + переключатель */
+.rig{display:grid;gap:14px}
+.svc li{display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;border-top:1px solid rgba(255,255,255,.16);font-weight:600;font-size:19px}
+.svc li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.st{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--red)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st b{font-weight:500}
+.st .y{display:none}
+.hero.on .st{color:var(--lime)}
+.hero.on .st .n{display:none}
+.hero.on .st .y{display:inline}
+.svc .ic{display:inline-flex;gap:8px;margin-left:10px;vertical-align:-3px;opacity:.85}
+.svc .ic svg{width:18px;height:18px}
+/* строки зажигаются по очереди */
+.hero.on .svc li:nth-child(1) .st{animation:lit .45s .2s both}
+.hero.on .svc li:nth-child(2) .st{animation:lit .45s .6s both}
+.hero.on .svc li:nth-child(3) .st{animation:lit .45s 1s both}
+.hero.on .svc li:nth-child(4) .st{animation:lit .45s 1.4s both}
+@keyframes lit{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+
+.sw{position:relative;display:flex;align-items:center;width:100%;height:76px;border-radius:38px;border:0;padding:0 28px 0 92px;cursor:pointer;background:var(--ink-2);color:#fff;font:600 17px/1 var(--sans);text-align:left;transition:background .35s var(--ease),color .35s,padding .35s var(--ease);-webkit-tap-highlight-color:transparent}
+.sw .knob{position:absolute;top:8px;left:8px;width:60px;height:60px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:left .4s var(--ease),background .35s,color .35s}
+.sw .knob svg{width:24px;height:24px}
+.sw .t-on{display:none}
+.hero.on .sw{background:var(--lime);color:var(--ink);padding:0 92px 0 28px}
+.hero.on .sw .knob{left:calc(100% - 68px);background:var(--ink);color:var(--lime)}
+.hero.on .sw .t-on{display:inline}
+.hero.on .sw .t-off{display:none}
+.sw .tm{display:none;font:500 14px/1 var(--mono);font-variant-numeric:tabular-nums}
+.hero.on .sw .tm{display:inline;margin-left:14px}
+
+.go{display:grid;gap:14px}
+.go .note{color:rgba(255,255,255,.72)}
+
+/* ═══ Бегущая лента ═══ */
+.tape{background:var(--lime);color:var(--ink);overflow:hidden;white-space:nowrap;padding:14px 0 10px}
+.tape div{display:inline-block;font:900 44px/1 var(--disp);text-transform:uppercase;animation:run 46s linear infinite}
+.tape i{font-style:normal;margin:0 18px;color:var(--blue)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ═══ Секции ═══ */
+.sec{padding:64px 0}
+.paper{background:var(--paper);color:var(--ink)}
+.blue{background:var(--blue);color:#fff}
+.dark{background:var(--ink);color:#fff}
+.tag{color:var(--blue)}
+.dark .tag,.blue .tag{color:var(--lime)}
+h2{margin-top:12px;font-size:clamp(52px,15vw,112px)}
+
+/* Стена сервисов */
+.wall{display:grid;gap:36px;margin-top:36px}
+.grp h3{white-space:nowrap;font:900 38px/1 var(--disp);text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.grp li{display:flex;align-items:center;gap:14px;height:54px;border-top:1px solid rgba(255,255,255,.18);font-weight:600;font-size:20px}
+.grp li:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.grp li svg{width:26px;height:26px}
+.grp li.more{font-weight:400;font-size:16px;color:var(--dim)}
+.wall{align-items:start}
+.grp p{margin-top:12px;color:var(--dim);font-size:16px}
+
+/* Три шага */
+.steps{display:grid;margin-top:36px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:76px 1fr;gap:6px 14px;padding:22px 0;border-top:2px solid var(--ink);counter-increment:s}
+.steps li::before{content:"0" counter(s);grid-row:span 2;font:900 76px/.8 var(--disp);color:var(--blue)}
+.steps h3{font:900 34px/.95 var(--disp);text-transform:uppercase;align-self:end}
+.steps p{color:var(--muted);font-size:16px}
+
+/* Платформы: большие строки-ссылки */
+.plats{margin-top:32px}
+.plat{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:18px 16px;margin:0 -16px;border:2px solid transparent;border-radius:20px;transition:background .2s,color .2s}
+.plat + .plat{margin-top:6px}
+.plat b{font:900 clamp(46px,13vw,84px)/.86 var(--disp);text-transform:uppercase}
+.plat span{grid-column:1;color:var(--dim);font:500 13px/1.4 var(--mono);transition:color .2s}
+.plat svg{grid-row:1/3;grid-column:2;width:40px;height:40px}
+.plat em{display:none;font:600 11px/1 var(--mono);font-style:normal;text-transform:none;letter-spacing:0;vertical-align:middle;padding:6px 8px;border-radius:6px;background:var(--lime);color:var(--ink)}
+html[data-os=android] .plat[data-p=android],html[data-os=windows] .plat[data-p=windows],html[data-os=ios] .plat[data-p=ios]{border-color:var(--lime)}
+html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-p=windows] em,html[data-os=ios] .plat[data-p=ios] em{display:table;margin:8px 0 4px}
+.plat:hover{background:var(--lime);color:var(--ink)}
+.plat:hover span{color:var(--ink)}
+.plat:hover em{background:var(--ink);color:var(--lime)}
+.plats-note{margin-top:24px;font-size:16px;color:var(--dim)}
+
+/* Что внутри */
+.feats{display:grid;margin-top:32px}
+.feats li{padding:20px 0;border-top:2px solid var(--ink)}
+.feats h3{font:900 32px/.95 var(--disp);text-transform:uppercase}
+.feats h3 small{font:500 12.5px/1 var(--mono);color:var(--blue);margin-right:10px;vertical-align:.5em;text-transform:none}
+.feats p{margin-top:8px;color:var(--muted);font-size:16px;max-width:30em}
+
+/* Цена */
+.one-rub > *{min-width:0}
+.one-rub{display:grid;gap:8px;margin-top:8px}
+.one-rub .n{font-size:clamp(170px,58vw,400px);line-height:.74;color:var(--lime);margin-left:-.03em}
+.one-rub .t{font:900 clamp(40px,11vw,84px)/.9 var(--disp);text-transform:uppercase}
+.one-rub p{max-width:26em;color:rgba(255,255,255,.85)}
+.one-rub .one{margin-top:14px}
+.plans{display:grid;gap:12px;margin-top:44px}
+.plan{background:#fff;color:var(--ink);border-radius:22px;padding:22px}
+.plan h3{font:900 34px/1 var(--disp);text-transform:uppercase}
+.plan .for{color:var(--muted);font-size:15px;margin-top:2px}
+.price{margin-top:14px;font:900 64px/.9 var(--disp);font-variant-numeric:tabular-nums}
+.price small{font:500 13px/1 var(--mono);color:var(--muted);margin-left:8px;letter-spacing:0}
+.per{margin-top:6px;min-height:18px;font:500 12.5px/1.4 var(--mono);color:var(--blue)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.seg button{height:44px;border-radius:12px;border:2px solid var(--ink);background:none;font:600 15px/1 var(--sans);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.plan ul{margin-top:12px;font-size:15px;color:var(--muted)}
+.plan li + li{margin-top:2px}
+
+/* Финал и подвал */
+.fin h2{font-size:clamp(64px,21.5vw,260px);color:var(--lime)}
+.fin{text-align:center}
+.fin .go{margin:28px auto 0;max-width:420px}
+.fin .foot,.fin .copy{text-align:left}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;padding:56px 0 28px;border-top:1px solid rgba(255,255,255,.16);margin-top:64px;font-size:15px}
+.foot .logo{grid-column:1/-1}
+.foot nav{display:grid;gap:10px;align-content:start}
+.foot h4{margin:0 0 4px;font:500 12px/1 var(--mono);color:var(--dim)}
+.foot a:hover{color:var(--lime)}
+.subs{color:var(--dim)}
+.copy{padding:0 0 110px;color:var(--dim)}
+
+/* Нижняя панель на телефоне */
+.dock{position:fixed;z-index:50;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid rgba(255,255,255,.16);translate:0 110%;transition:translate .3s var(--ease)}
+.dock.show{translate:0 0}
+.dock .btn{min-height:54px;font-size:17px}
+
+/* ═══ Планшет и компьютер ═══ */
+@media(min-width:760px){
+  :root{--pad:40px}
+  body{font-size:18px}
+  .bar{height:76px}
+  .logo svg{height:26px}
+  .bar-r .hide-m{display:inline}
+  .tape div{font-size:72px}
+  .sec{padding:112px 0}
+  .steps{grid-template-columns:repeat(3,1fr);gap:28px}
+  .steps li{grid-template-columns:1fr;padding:24px 0 0}
+  .steps li::before{font-size:120px;grid-row:auto;margin-bottom:14px}
+  .steps h3{font-size:44px}
+  .plat{padding:24px 20px;margin-inline:-20px}
+  .plat span{font-size:14px}
+  html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-p=windows] em,html[data-os=ios] .plat[data-p=ios] em{display:inline-block;margin:0 0 0 14px}
+  .plat svg{width:56px;height:56px}
+  .feats{grid-template-columns:1fr 1fr;column-gap:40px}
+  .feats h3{font-size:42px}
+  .plans{grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  .plan{padding:28px}
+  .one-rub{grid-template-columns:auto 1fr;align-items:end;gap:8px 40px}
+  .one-rub .n{grid-row:span 3;font-size:min(34vw,420px)}
+  .foot{grid-template-columns:1.4fr repeat(3,1fr)}
+  .foot .logo{grid-column:auto}
+  .copy{padding-bottom:40px}
+  .dock{display:none}
+}
+@media(min-width:980px){
+  .wall{grid-template-columns:repeat(3,1fr);gap:40px}
+  .grp h3{font-size:44px}
+  /* на широком экране заголовок идёт одной строкой во всю ширину, как плакат */
+  .hero-grid{grid-template-columns:1fr 1fr;grid-template-areas:"k k" "h h" "l r" "g r";column-gap:72px;row-gap:20px;align-items:start;padding:28px 0 80px}
+  .kick{grid-area:k}
+  h1{grid-area:h;grid-auto-flow:column;column-gap:.2em;font-size:8.2vw;margin-bottom:20px}
+  .lede{grid-area:l;display:block;padding-top:28px}
+  .go{grid-area:g;max-width:420px;margin-top:12px}
+  .rig{grid-area:r;grid-row:3/5;padding:28px;border-radius:32px;background:rgba(0,0,0,.28);transition:background .9s var(--ease)}
+  .hero:not(.on) .rig{background:#12161F}
+  .svc li{height:60px;font-size:22px}
+  .st{font-size:13.5px}
+  .sw{height:92px;border-radius:46px;padding-left:112px;font-size:19px}
+  .sw .knob{width:76px;height:76px}
+  .hero.on .sw{padding:0 112px 0 34px}
+  .hero.on .sw .knob{left:calc(100% - 84px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.tape{overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="wm" fill="currentColor"> <path d="M2.68641 30.9735C2.2136 30.6729 1.76232 30.2865 1.37548 29.8571C0.96714 29.4062 0.644723 28.9338 0.386828 28.44C0.128932 27.9462 0 27.4953 0 27.1088V23.0939H10.9176V23.9956C10.9176 24.1674 11.0036 24.3391 11.154 24.5109C11.3044 24.6827 11.4764 24.7686 11.6483 24.7686H22.7378L2.2136 19.2292C1.76228 18.993 1.31098 18.7139 0.881151 18.3704C0.451325 18.0268 0.15046 17.6404 0.0215123 17.211V11.9722C0.0215123 11.6072 0.150444 11.1563 0.40834 10.6625C0.666236 10.1687 1.01008 9.67484 1.39692 9.22396C1.80526 8.77308 2.23512 8.40808 2.70793 8.1075C3.18073 7.80691 3.65353 7.65662 4.10485 7.65662H30.2168C30.6896 7.65662 31.1409 7.80691 31.6352 8.1075C32.108 8.40808 32.5379 8.79455 32.9247 9.22396C33.3115 9.67484 33.6339 10.1472 33.8918 10.6625C34.1497 11.1778 34.2787 11.6072 34.2787 11.9722V15.9871H23.361V15.0854C23.361 14.9136 23.2966 14.7419 23.1461 14.5701C22.9957 14.3983 22.8452 14.3125 22.6733 14.3125H11.5838L32.108 19.8518C32.6668 20.1309 33.1181 20.453 33.4834 20.7536C33.8488 21.0542 34.1282 21.4406 34.2571 21.8701V27.1088C34.2571 27.5168 34.1282 27.9677 33.8703 28.44C33.6124 28.9338 33.29 29.4062 32.9032 29.8571C32.5163 30.3079 32.0865 30.6729 31.6137 30.9735C31.1409 31.2741 30.6681 31.4244 30.1953 31.4244H4.08333C3.63202 31.4244 3.15922 31.2741 2.68641 30.9735Z" /> <path d="M57.6396 31.4459C57.1668 31.4459 56.7155 31.2956 56.2212 30.995C55.7484 30.6944 55.297 30.3079 54.9102 29.8785C54.5019 29.4276 54.1795 28.9553 53.9216 28.4615C53.6637 27.9676 53.5348 27.5168 53.5348 27.1303V11.9936C53.5348 11.6286 53.6637 11.1778 53.9216 10.6839C54.1795 10.1686 54.5234 9.69629 54.9102 9.24541C55.3185 8.79453 55.7484 8.42954 56.2212 8.12895C56.694 7.82836 57.1668 7.67807 57.6396 7.67807H89.1244V14.3769H65.1616C64.9897 14.3769 64.8177 14.4627 64.6673 14.656C64.5168 14.8492 64.4309 14.9995 64.4309 15.1498V23.9741C64.4309 24.1459 64.4953 24.3177 64.6458 24.4894C64.7962 24.6612 64.9682 24.7471 65.1616 24.7471H77.4976C77.6695 24.7471 77.82 24.6612 77.9704 24.4894C78.1208 24.3177 78.1853 24.1459 78.1853 23.9741V22.9006H68.7076V16.2448H89.1029V27.1518C89.1029 27.5597 88.9739 28.0106 88.716 28.4829C88.4582 28.9768 88.1358 29.4491 87.7489 29.9C87.3621 30.3509 86.9323 30.7159 86.4595 31.0164C85.9867 31.317 85.5139 31.4673 85.0411 31.4673H57.6181L57.6396 31.4459Z" /> <path d="M110.788 31.4459L102.514 19.5083V31.4459H91.5959V7.65662H106.232L114.635 19.6801L123.038 7.65662H137.673V31.4459H126.756V19.5083L118.482 31.4459H110.766H110.788Z" /> <path d="M166.042 28.5903H152.954L151.256 31.4459H139.779L153.727 7.65662H165.29L179.194 31.4459H167.718L166.02 28.5903H166.042ZM156.693 21.913H162.281L159.508 17.0177L156.693 21.913Z" /> <path d="M48.7209 20.2383L48.0976 21.3977C47.9042 22.643 47.4958 23.9312 47.3239 25.1765C47.2594 25.6918 47.3669 26.1856 47.3239 26.5506C47.2809 26.7653 47.109 26.9156 47.109 27.1518C47.109 27.4094 47.3239 27.6456 47.3454 27.8603C47.3669 28.075 47.1305 28.2038 47.109 28.44C47.109 28.6547 47.2165 28.8265 47.238 29.0412C47.3239 30.8662 46.2063 33.5285 45.841 35.4394C45.669 36.3411 45.6261 37.3073 45.4542 38.1876C45.3037 38.9176 44.487 39.0464 43.7778 38.9605C42.8967 38.8317 43.305 38.5526 43.1116 38.1661C42.8967 37.7582 42.2949 37.6079 42.08 36.8135C41.8436 35.9761 42.3379 35.2676 42.2949 34.645C42.2734 34.28 41.9511 34.0652 41.8866 33.8076C41.7576 33.3353 41.9296 32.6482 41.8651 32.1329C41.7362 31.1023 41.0055 29.9644 40.898 28.9338C40.855 28.5473 40.6616 27.2162 40.6616 26.9585C40.6616 26.7224 40.8765 26.5291 40.8765 26.2715C40.812 24.2533 39.9094 21.6983 39.7805 19.5942C39.716 18.4133 40.2532 16.6742 40.3392 15.4074C40.3607 14.9351 40.3177 14.4413 40.3392 13.9689C39.7589 14.2266 39.9739 14.7418 39.8664 15.1927C39.673 16.116 39.1142 17.1895 39.0068 18.1127C38.8778 19.2721 39.8235 20.1309 39.7805 21.3118C39.759 22.0418 39.0283 21.3118 39.1143 20.8609C38.8134 20.7965 38.8563 21.0112 38.8993 21.2045C39.0068 21.7197 39.6515 21.7197 39.544 22.3639C38.2331 22.4712 37.6098 21.3762 37.5454 20.3242C37.4379 17.9195 37.7603 15.5363 37.8033 13.1745C37.8033 12.5089 38.2331 11.3066 38.319 10.5766C38.405 9.67482 38.3405 8.49395 38.8133 7.6566C39.5226 6.38985 42.0585 6.51867 42.6173 5.3378C43.0041 4.52192 42.0156 4.00663 41.9296 3.40545C41.8866 3.0834 42.037 2.86869 42.037 2.61105C42.037 2.43928 41.9296 2.28899 41.9296 2.11723C41.8866 1.23694 42.209 0.549886 43.1116 0.206359C44.2077 -0.22305 45.2392 0.0131258 45.8625 0.957825C46.5502 1.96694 45.9485 1.98841 45.9914 2.7184C45.9914 2.91163 46.1848 3.10487 46.1848 3.2981C46.1634 3.72751 45.6261 3.89927 45.5616 4.30721C45.4112 5.25191 46.2493 5.85308 47.1305 6.17514C48.1406 6.51867 49.0862 6.32543 49.6664 7.35602C50.2467 8.3866 50.0533 9.97541 50.1608 11.0919C50.3327 12.6592 50.6765 13.8186 50.6121 15.4718C50.5906 16.0945 50.3112 17.1895 50.3757 17.7692C50.4187 18.1127 50.784 18.263 50.7195 18.6495C50.6766 18.9286 50.2682 19.0574 50.1823 19.2721C50.0748 19.5727 50.2037 20.0665 50.1392 20.4315C50.0103 21.14 49.516 21.913 48.6778 21.9989C47.6678 22.0847 48.6349 21.3118 48.7209 20.9253C48.7639 20.7106 48.7423 20.5174 48.7423 20.3027L48.7209 20.2383ZM48.5059 18.7568C48.9788 18.7139 49.0862 18.2415 49.0647 17.9195C49.0002 16.9962 48.5704 16.0301 48.42 15.1283C48.3555 14.7418 48.0546 13.4536 48.0546 13.4536C48.0546 13.4536 47.7967 13.3892 47.8612 13.883L48.5274 18.7568H48.5059ZM44.1002 32.1114C44.0787 31.8967 44.1862 31.682 44.2077 31.4673C44.2936 30.3294 44.3366 29.492 44.3151 28.3756C44.2936 26.5291 44.4011 24.6612 44.2077 22.8362C43.9928 22.8791 44.0142 23.0509 43.9928 23.1797C43.8423 23.738 43.6274 24.7256 43.5629 25.2838C43.4984 25.8421 43.6919 26.25 43.6704 26.7653C43.6489 27.2376 43.434 28.0106 43.4555 28.44C43.4555 28.7406 43.7563 29.2559 43.7778 29.6423C43.8423 30.3938 43.4984 31.5532 44.1002 32.09V32.1114Z" /> </g>
+<g id="i-play"><path fill="currentColor" d="M5 3.2v17.6c0 .8.9 1.3 1.6.9l14.6-8.8c.7-.4.7-1.4 0-1.8L6.6 2.3C5.9 1.9 5 2.4 5 3.2Z"/></g>
+<g id="i-win"><path fill="currentColor" d="M3 4.6 11 3.5v8.4H3V4.6Zm9-1.2L21 2v9.9h-9V3.4ZM3 13h8v8.4L3 20.4V13Zm9 0h9V22l-9-1.3V13Z"/></g>
+<g id="i-tg"><path fill="currentColor" d="M21.8 4.2 2.9 11.5c-.9.36-.9 1.6-.05 1.95l4.4 1.6 1.7 5.2c.2.6 1 .7 1.4.2l2.4-2.6 4.5 3.3c.6.45 1.45.1 1.6-.65l3-14.4c.16-.8-.6-1.5-1.4-1.2Z"/></g>
+<g id="i-power" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></g>
+<g id="i-out" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></g>
+<g id="i-down" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 4v13M6 12l6 6 6-6M5 21h14"/></g>
+<symbol id="b-openai" viewBox="0 0 24 24"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
+<symbol id="b-claude" viewBox="0 0 24 24"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
+<symbol id="b-googlegemini" viewBox="0 0 24 24"><path fill="currentColor" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol>
+<symbol id="b-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+<symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+<symbol id="b-spotify" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol>
+<symbol id="b-netflix" viewBox="0 0 24 24"><path fill="currentColor" d="M5.398 0v.006c3.028 8.556 5.37 15.175 8.348 23.596 2.344.058 4.85.398 4.854.398-2.8-7.924-5.923-16.747-8.487-24zm8.489 0v9.63L18.6 22.951c-.043-7.86-.004-15.913.002-22.95zM5.398 1.05V24c1.873-.225 2.81-.312 4.715-.398v-9.22z"/></symbol>
+<symbol id="b-steam" viewBox="0 0 24 24"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></symbol>
+<symbol id="b-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></symbol>
+<symbol id="b-game" viewBox="0 0 24 24"><path fill="currentColor" d="M7 6h10a5 5 0 0 1 4.9 4l1 5.4a3 3 0 0 1-5.2 2.5L15.4 15H8.6l-2.3 2.9a3 3 0 0 1-5.200-2.5l1-5.400A5 5 0 0 1 7 6Zm0 3v1.500H5.500v2H7V14h2v-1.500h1.500v-2H9V9H7Zm8.500 0a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400Zm2.500 2.600a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400Z"/></symbol>
+</defs></svg>
+
+<!-- ═══════ Первый экран ═══════ -->
+<header class="hero on" id="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#hero" aria-label="Sigma"><svg viewBox="0 0 180 39"><use href="#wm"/></svg></a>
+      <div class="bar-r">
+        <a class="hide-m" href="#apps">Приложения</a>
+        <a class="hide-m" href="#pricing">Тарифы</a>
+        <a href="https://lk.sigma-network.org/" target="_blank" rel="noopener" data-ym-goal="lk_login_click">Войти</a>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <p class="kick mono">Sigma · VPS-приложение для Android, Windows и iPhone</p>
+
+      <h1 class="disp" data-fit="200"><span>Интернет</span><span class="swap"><span class="w-off" aria-hidden="true">ограничен</span><span class="w-on">без границ</span></span></h1>
+
+      <p class="lede">Sigma шифрует соединение и выводит вас в сеть через свои серверы в 50 странах. Адрес скрыт, а нейросети, игры и видео работают так, как должны. Щёлкните переключатель и посмотрите.</p>
+
+      <div class="rig">
+        <ul class="svc" aria-label="Что меняется с Sigma">
+          <li>Соединение<span class="st"><b class="n">открыто</b><b class="y">зашифровано</b></span></li>
+          <li>Ваш адрес<span class="st"><b class="n" id="geo">виден всем</b><b class="y">скрыт</b></span></li>
+          <li><span>Нейросети<i class="ic"><svg viewBox="0 0 24 24"><use href="#b-openai"/></svg><svg viewBox="0 0 24 24"><use href="#b-claude"/></svg><svg viewBox="0 0 24 24"><use href="#b-googlegemini"/></svg></i></span><span class="st"><b class="n">недоступны</b><b class="y">работают</b></span></li>
+          <li><span>Игры и видео<i class="ic"><svg viewBox="0 0 24 24"><use href="#b-game"/></svg><svg viewBox="0 0 24 24"><use href="#b-youtube"/></svg></i></span><span class="st"><b class="n">тормозят</b><b class="y">летают</b></span></li>
+        </ul>
+        <button class="sw" id="sw" type="button" role="switch" aria-checked="true" aria-label="Демонстрация: включить Sigma">
+          <span class="knob"><svg viewBox="0 0 24 24"><use href="#i-power"/></svg></span>
+          <span class="t-off">Нажмите, чтобы включить</span><span class="t-on">Sigma включена</span>
+          <span class="tm" id="tm">00:00</span>
+        </button>
+      </div>
+
+      <div class="go">
+        <div class="one">
+          <a class="btn b-white" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать в Google Play</a>
+          <a class="btn b-white" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+          <a class="btn b-white" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+        </div>
+        <p class="note mono">7 дней за 1 ₽ · дальше от 147 ₽ в месяц</p>
+        <p class="alt"><span>Другое устройство:</span>
+          <a data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">Android</a>
+          <a data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Windows</a>
+          <a data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">iPhone</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Лента: масштаб сети -->
+<div class="tape" aria-label="Шифрование, свои серверы: более 100 в 50 странах, 170 000 пользователей">
+  <div aria-hidden="true">
+    Шифрование<i>✦</i>Свои серверы<i>✦</i>100+ серверов<i>✦</i>50 стран<i>✦</i>170 000 пользователей<i>✦</i>Нидерланды<i>✦</i>Германия<i>✦</i>Финляндия<i>✦</i>Польша<i>✦</i>США<i>✦</i>Япония<i>✦</i>Сингапур<i>✦</i>Турция<i>✦</i>Швейцария<i>✦</i>Бразилия<i>✦</i>Шифрование<i>✦</i>Свои серверы<i>✦</i>100+ серверов<i>✦</i>50 стран<i>✦</i>170 000 пользователей<i>✦</i>Нидерланды<i>✦</i>Германия<i>✦</i>Финляндия<i>✦</i>Польша<i>✦</i>США<i>✦</i>Япония<i>✦</i>Сингапур<i>✦</i>Турция<i>✦</i>Швейцария<i>✦</i>Бразилия<i>✦</i>
+  </div>
+</div>
+
+<main>
+
+<!-- Что работает -->
+<section class="sec dark" id="works">
+  <div class="wrap">
+    <p class="tag mono">Что работает</p>
+    <h2 class="disp" data-fit>Всё, чем<br>вы пользуетесь</h2>
+    <div class="wall">
+      <div class="grp">
+        <h3>Нейросети</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><use href="#b-openai"/></svg> ChatGPT</li>
+          <li><svg viewBox="0 0 24 24"><use href="#b-claude"/></svg> Claude</li>
+          <li><svg viewBox="0 0 24 24"><use href="#b-googlegemini"/></svg> Gemini</li>
+          <li class="more">Grok, Midjourney и другие</li>
+        </ul>
+        <p>Без «недоступно в вашем регионе».</p>
+      </div>
+      <div class="grp">
+        <h3>Игры</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><use href="#b-game"/></svg> Brawl Stars</li>
+          <li><svg viewBox="0 0 24 24"><use href="#b-game"/></svg> Clash of Clans</li>
+          <li><svg viewBox="0 0 24 24"><use href="#b-steam"/></svg> Steam</li>
+          <li><svg viewBox="0 0 24 24"><use href="#b-discord"/></svg> Discord</li>
+        </ul>
+        <p>Ровный пинг и вход без танцев с настройками.</p>
+      </div>
+      <div class="grp">
+        <h3>Видео и музыка</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><use href="#b-youtube"/></svg> YouTube</li>
+          <li><svg viewBox="0 0 24 24"><use href="#b-twitch"/></svg> Twitch</li>
+          <li><svg viewBox="0 0 24 24"><use href="#b-spotify"/></svg> Spotify</li>
+          <li><svg viewBox="0 0 24 24"><use href="#b-netflix"/></svg> Netflix</li>
+        </ul>
+        <p>Высокое качество без вечной загрузки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Три шага -->
+<section class="sec paper">
+  <div class="wrap">
+    <p class="tag mono">Как это устроено</p>
+    <h2 class="disp" data-fit>Минута,<br>и готово</h2>
+    <ol class="steps">
+      <li><h3>Начните</h3><p>Android: приложение из Google Play. Windows и iPhone: тест за 1 ₽, приложение и инструкция ждут в личном кабинете.</p></li>
+      <li><h3>Войдите</h3><p>Один аккаунт на телефон, компьютер и телевизор. Первые 7 дней стоят 1 ₽.</p></li>
+      <li><h3>Включите</h3><p>Один переключатель. Соединение зашифровано, лучший сервер приложение выберет само.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Платформы -->
+<section class="sec dark" id="apps">
+  <div class="wrap">
+    <p class="tag mono">Приложения</p>
+    <h2 class="disp" data-fit>Где у вас<br>Sigma?</h2>
+    <div class="plats">
+      <a class="plat" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">
+        <b>Android<em>ваше устройство</em></b><span>Google Play · Android 8 и новее</span><svg viewBox="0 0 24 24"><use href="#i-out"/></svg>
+      </a>
+      <a class="plat" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">
+        <b>Windows<em>ваше устройство</em></b><span>Тест за 1 ₽ · приложение ждёт в личном кабинете</span><svg viewBox="0 0 24 24"><use href="#i-out"/></svg>
+      </a>
+      <a class="plat" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">
+        <b>iPhone<em>ваше устройство</em></b><span>Тест за 1 ₽ · инструкция ждёт в личном кабинете</span><svg viewBox="0 0 24 24"><use href="#i-out"/></svg>
+      </a>
+      <a class="plat" href="https://connect.sigma-network.org/sigma.apk" data-ym-goal="download_android">
+        <b>Android TV</b><span>APK · вход по коду с экрана, без пароля</span><svg viewBox="0 0 24 24"><use href="#i-down"/></svg>
+      </a>
+    </div>
+    <p class="plats-note">Аккаунт один на все устройства.</p>
+  </div>
+</section>
+
+<!-- Что внутри -->
+<section class="sec paper" id="features">
+  <div class="wrap">
+    <p class="tag mono">Что внутри</p>
+    <h2 class="disp" data-fit>Защита<br>без настроек</h2>
+    <ul class="feats">
+      <li><h3><small>01</small>Шифрование</h3><p>Весь трафик между устройством и сервером зашифрован. В кафе, отеле и аэропорту чужой Wi-Fi видит только шум.</p></li>
+      <li><h3><small>02</small>Свои серверы</h3><p>Больше 100 серверов в 50 странах. Сеть держим и обслуживаем сами, за нагрузкой следим круглосуточно.</p></li>
+      <li><h3><small>03</small>Скрытый адрес</h3><p>Сайты видят адрес сервера, а не ваш. Если связь оборвалась, приложение остановит интернет, чтобы настоящий адрес не засветился.</p></li>
+      <li><h3><small>04</small>Режим «Авто»</h3><p>Сам замеряет серверы и подключается к лучшему. Понравившийся можно закрепить, чтобы адрес не менялся.</p></li>
+      <li><h3><small>05</small>Раздельный туннель</h3><p>Через сервер идёт только то, что вы выбрали. Банк и госуслуги работают напрямую.</p></li>
+      <li><h3><small>06</small>Живая поддержка</h3><p>Чат в приложении и в Telegram. Отвечают люди, круглосуточно. Оплата картой или СБП там же.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Цена -->
+<section class="sec blue" id="pricing">
+  <div class="wrap">
+    <p class="tag mono">Тарифы</p>
+    <div class="one-rub">
+      <div class="n disp" data-fit>1&nbsp;₽</div>
+      <div class="t">Первая неделя</div>
+      <p>Семь дней полного доступа: все серверы, все устройства. Понравится, выберете тариф в приложении.</p>
+      <div class="one">
+        <a class="btn b-lime" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Начать в Google Play</a>
+        <a class="btn b-lime" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+        <a class="btn b-lime" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+      </div>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Standard</h3>
+        <p class="for">Безлимит. Чем дольше срок, тем дешевле месяц.</p>
+        <div class="seg" role="group" aria-label="Срок подписки, месяцев">
+          <button type="button" data-m="1" data-p="200" aria-pressed="true">1 мес</button>
+          <button type="button" data-m="3" data-p="520" aria-pressed="false">3</button>
+          <button type="button" data-m="6" data-p="960" aria-pressed="false">6</button>
+          <button type="button" data-m="12" data-p="1760" aria-pressed="false">12</button>
+        </div>
+        <div class="price"><span id="stdPrice">200</span>&nbsp;₽<small id="stdTerm">за месяц</small></div>
+        <div class="per" id="stdPer" aria-live="polite"></div>
+        <ul><li>Безлимитный трафик</li><li>До 1 Гбит/с</li></ul>
+      </div>
+      <div class="plan">
+        <h3>FAST</h3>
+        <p class="for">Безлимит с оплатой помесячно.</p>
+        <div class="price">250&nbsp;₽<small>за месяц</small></div>
+        <div class="per"></div>
+        <ul><li>Безлимитный трафик</li><li>До 1 Гбит/с</li></ul>
+      </div>
+      <div class="plan">
+        <h3>Лайт</h3>
+        <p class="for">Пакет трафика на месяц.</p>
+        <div class="price">350&nbsp;₽<small>за месяц</small></div>
+        <div class="per"></div>
+        <ul><li>35 ГБ трафика</li><li>До 1 Гбит/с</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Финал -->
+<section class="sec dark fin" style="padding-bottom:0">
+  <div class="wrap">
+    <h2 class="disp" data-fit="400">Включайте</h2>
+    <div class="go">
+      <div class="one">
+        <a class="btn b-white" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать в Google Play</a>
+        <a class="btn b-white" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+        <a class="btn b-white" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+      </div>
+      <p class="note mono">7 дней за 1 ₽</p>
+    </div>
+
+    <footer class="foot">
+      <a class="logo" href="#hero" aria-label="Sigma"><svg viewBox="0 0 180 39"><use href="#wm"/></svg></a>
+      <nav aria-label="Скачать">
+        <h4>Скачать</h4>
+        <a href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">Google Play</a>
+        <a href="https://lk.sigma-network.org/download/windows" data-ym-goal="download_windows">Windows</a>
+        <a href="https://connect.sigma-network.org/sigma.apk" data-ym-goal="download_android">Android TV (APK)</a>
+      </nav>
+      <nav aria-label="Аккаунт">
+        <h4>Аккаунт</h4>
+        <a href="https://lk.sigma-network.org/" target="_blank" rel="noopener" data-ym-goal="lk_login_click">Личный кабинет</a>
+        <a href="https://lk.sigma-network.org/l/start" target="_blank" rel="noopener" data-ym-goal="lk_register_click">Регистрация по почте</a>
+      </nav>
+      <nav aria-label="Telegram">
+        <h4>Telegram</h4>
+        <a href="https://t.me/Sports_link_bot?start=54931" target="_blank" rel="noopener" data-ym-goal="tg_connect_click">Бот</a>
+        <a href="https://t.me/sports_vpn_dev" target="_blank" rel="noopener">Канал <span class="subs"></span></a>
+        <a href="https://t.me/Sports_Premium_Support_bot" target="_blank" rel="noopener">Поддержка</a>
+      </nav>
+    </footer>
+    <p class="copy mono">© 2026 Sigma</p>
+  </div>
+</section>
+</main>
+
+<!-- Нижняя панель (только телефон): одна кнопка под устройство -->
+<div class="dock one" id="dock">
+  <a class="btn b-lime" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать за 1 ₽</a>
+  <a class="btn b-lime" data-p="windows" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+  <a class="btn b-lime" data-p="ios" href="https://lk.sigma-network.org/l/start" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelectorAll(s)};
+
+  /* ── Первый экран: переключатель «выключено → включено» ──
+     Без JS страница сразу в состоянии «включено». С JS: показываем «недоступны»,
+     через полторы секунды включаем сами, дальше человек щёлкает как хочет. */
+  var hero=document.getElementById("hero"),sw=document.getElementById("sw"),tm=document.getElementById("tm"),
+      theme=document.querySelector("meta[name=theme-color]"),sec=0,tick=null,touched=false;
+  function pad(n){return (n<10?"0":"")+n}
+  function set(on){
+    hero.classList.toggle("on",on);
+    sw.setAttribute("aria-checked",on);
+    theme.content=on?"#2A63FF":"#0A0D13";
+    clearInterval(tick);sec=0;tm.textContent="00:00";
+    if(on)tick=setInterval(function(){sec++;tm.textContent=pad(Math.floor(sec/60))+":"+pad(sec%60)},1000);
+  }
+  sw.addEventListener("click",function(){touched=true;set(!hero.classList.contains("on"))});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)set(true);
+  else{set(false);setTimeout(function(){if(!touched)set(true)},3500)}
+
+  /* ── Город посетителя в строке «Ваш адрес» (по IP, сам адрес не показываем) ── */
+  var geo=document.getElementById("geo"),GK="geo_city";
+  function city(c){if(typeof c==="string"&&c&&c.length<28)geo.textContent="виден: "+c}
+  try{city(sessionStorage.getItem(GK))}catch(e){}
+  if(geo.textContent==="виден всем")
+    fetch("https://api.sypexgeo.net/json/").then(function(r){return r.json()}).then(function(j){
+      var c=j&&j.city&&j.city.name_ru;if(!c)return;city(c);try{sessionStorage.setItem(GK,c)}catch(e){}
+    }).catch(function(){});
+
+  /* ── Крупные надписи подгоняются под ширину: data-fit="N" растягивает до N px, пустой только ужимает ── */
+  function fit(){
+    $("[data-fit]").forEach(function(el){
+      el.style.fontSize="";
+      var cap=+el.dataset.fit||parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize="400px";
+      var s=400*el.clientWidth/el.scrollWidth*.985;
+      el.style.fontSize=Math.min(cap,s)+"px";
+    });
+  }
+  fit();addEventListener("resize",fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+  /* ── Тариф Standard: срок → цена ── */
+  var segs=$(".seg button");
+  function plan(b){
+    var m=+b.dataset.m,p=+b.dataset.p;
+    segs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    document.getElementById("stdPrice").textContent=p.toLocaleString("ru-RU");
+    document.getElementById("stdTerm").textContent=m===1?"за месяц":"за "+m+" мес";
+    document.getElementById("stdPer").textContent=m===1?"":"≈ "+Math.round(p/m)+" ₽ в месяц, выгода "+Math.round((1-p/(200*m))*100)+"%";
+  }
+  segs.forEach(function(b){b.addEventListener("click",function(){plan(b)})});
+
+  /* ── Нижняя панель: видна, пока на экране нет другой главной кнопки ── */
+  var dock=document.getElementById("dock"),seen=new Set();
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});
+      dock.classList.toggle("show",seen.size===0);
+    });
+    $("header .one, main .one").forEach(function(e){io.observe(e)});
+  }
+
+  /* ── Метрика: цели по data-ym-goal ── */
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("[data-ym-goal]");
+    if(!a)return;
+    try{if(typeof window.ym==="function"&&window.__ymCounter)window.ym(window.__ymCounter,"reachGoal",a.getAttribute("data-ym-goal"))}catch(err){}
+  },true);
+
+  /* ── Счётчик канала (свой эндпоинт /tg-subs.php, кеш 6 часов) ── */
+  var KEY="tg_subs_v2",TTL=6*3600*1000,el=document.querySelector(".subs");
+  function subs(n){if(n>0)el.textContent=Math.round(n/1000)+"K"}
+  var c=null;try{c=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(c&&c.n)subs(c.n);
+  if(!(c&&c.n&&Date.now()-c.t<TTL))
+    fetch("tg-subs.php",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!(j.count>0))return;subs(j.count);
+      try{localStorage.setItem(KEY,JSON.stringify({n:j.count,t:Date.now()}))}catch(e){}
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>

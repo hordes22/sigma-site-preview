@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7 дней за 1 ₽ — Sigma</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2A63FF">
+<link rel="icon" href="favicon.ico" sizes="any">
+<!--
+  МАКЕТ новой стилистики страницы lk.sigma-network.org/l/start (шаг 1 из 2: срок + контакт → оплата).
+  Тексты, тарифы и запрос взяты с живой страницы 02.12.2026. Исходники живой страницы (Next.js) лежат не здесь,
+  поэтому это отдельный файл для переноса в личный кабинет, а не замена боевой страницы.
+-->
+<style>
+@font-face{font-family:Sofia;src:url(fonts/sofia-cyrillic.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Sofia;src:url(fonts/sofia-latin.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2191,U+2193,U+2212}
+@font-face{font-family:Onest;src:url(fonts/onest-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-lat.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Onest;src:url(fonts/onest-latext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jbm-cyr.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jbm-lat.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2191,U+2193}
+:root{--ink:#0A0D13;--paper:#F2F4F8;--blue:#2A63FF;--lime:#C6FF3A;--red:#D8382B;--dim:#8A93A6;--muted:#586174;
+  --disp:Sofia,"Arial Narrow",Impact,sans-serif;--sans:Onest,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--ease:cubic-bezier(.3,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:400 17px/1.5 var(--sans);color:#fff;background:var(--blue);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.panel :focus-visible{outline-color:var(--blue)}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.02em}
+.disp{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.86}
+
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.bar svg{display:block;height:22px;width:auto}
+.bar a{font-weight:500;font-size:15px;text-decoration:none}
+.bar a:hover{color:var(--lime)}
+
+.grid{display:grid;gap:28px;padding:12px 0 56px}
+h1{font-size:clamp(84px,27vw,190px);padding-top:.08em}
+h1 b{display:block;color:var(--lime);font-weight:900}
+.lede{margin-top:16px;max-width:26em;font-size:18px;color:rgba(255,255,255,.88)}
+.why{margin-top:22px}
+.why li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.22);font-weight:500}
+.why li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.why li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+
+/* форма */
+.panel{background:#fff;color:var(--ink);border-radius:26px;padding:22px}
+.step{color:var(--blue)}
+.panel h2{margin-top:6px;font:900 40px/.95 var(--disp);text-transform:uppercase}
+.panel > p.sub{margin-top:8px;color:var(--muted);font-size:15.5px}
+fieldset{border:0;margin:18px 0 0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font:500 12.5px/1.4 var(--mono);color:var(--muted)}
+.opt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;border:2px solid #D5DAE3;border-radius:16px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt + .opt{margin-top:8px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt b{font-weight:600;font-size:17px}
+.opt small{grid-column:1;color:var(--muted);font-size:14px}
+.opt .pr{grid-row:1/3;grid-column:2;font:900 34px/1 var(--disp);text-align:right}
+.opt .pr i{display:block;font:500 11.5px/1.3 var(--mono);font-style:normal;color:var(--muted)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--lime)}
+.opt:has(input:checked) small,.opt:has(input:checked) .pr i{color:var(--ink)}
+.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{height:48px;border-radius:14px;border:2px solid var(--ink);background:none;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.field{display:block;margin-top:8px}
+.field input{width:100%;height:56px;padding:0 16px;border:2px solid #D5DAE3;border-radius:16px;background:#fff;font-size:17px}
+.field input:focus{border-color:var(--ink);outline:0}
+.field input[aria-invalid=true]{border-color:var(--red)}
+.err{min-height:20px;margin-top:6px;font-size:14px;color:var(--red)}
+.pay{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:6px;border:0;border-radius:32px;background:var(--ink);color:#fff;font-weight:600;font-size:19px;cursor:pointer;transition:background .15s,transform .15s var(--ease)}
+.pay:hover{background:var(--blue)}
+.pay:active{transform:scale(.98)}
+.pay[disabled]{opacity:.5;cursor:progress}
+.fine{margin-top:12px;color:var(--muted);font-size:14px;text-align:center}
+
+/* вопросы */
+.faq{background:var(--paper);color:var(--ink);padding:56px 0 40px}
+.faq h2{font-size:clamp(52px,15vw,96px)}
+.qa{margin-top:24px}
+.qa details{border-top:2px solid var(--ink)}
+.qa details:last-child{border-bottom:2px solid var(--ink)}
+.qa summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:600;font-size:19px;line-height:1.25;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font:900 34px/.6 var(--disp);color:var(--blue);transition:rotate .2s var(--ease)}
+.qa details[open] summary::after{rotate:45deg}
+.qa p{padding:0 0 20px;max-width:38em;color:var(--muted);font-size:16px}
+.copy{margin-top:36px;color:var(--muted)}
+
+/* на телефоне форма идёт сразу под заголовком, доводы ниже */
+@media(max-width:899px){
+  .grid{gap:0}
+  .grid > section{display:contents}
+  .lede{margin-bottom:22px}
+  .panel{order:1}
+  .why{order:2;margin-top:28px}
+}
+@media(min-width:900px){
+  .wrap{padding-inline:40px}
+  .bar{height:76px}
+  .bar svg{height:26px}
+  .grid{grid-template-columns:1fr 460px;gap:64px;align-items:start;padding:28px 0 96px}
+  h1{font-size:min(15.5vw,210px)}
+  .lede{font-size:20px}
+  .panel{padding:32px;position:sticky;top:24px}
+  .faq{padding:104px 0 56px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="wm" fill="currentColor"> <path d="M2.68641 30.9735C2.2136 30.6729 1.76232 30.2865 1.37548 29.8571C0.96714 29.4062 0.644723 28.9338 0.386828 28.44C0.128932 27.9462 0 27.4953 0 27.1088V23.0939H10.9176V23.9956C10.9176 24.1674 11.0036 24.3391 11.154 24.5109C11.3044 24.6827 11.4764 24.7686 11.6483 24.7686H22.7378L2.2136 19.2292C1.76228 18.993 1.31098 18.7139 0.881151 18.3704C0.451325 18.0268 0.15046 17.6404 0.0215123 17.211V11.9722C0.0215123 11.6072 0.150444 11.1563 0.40834 10.6625C0.666236 10.1687 1.01008 9.67484 1.39692 9.22396C1.80526 8.77308 2.23512 8.40808 2.70793 8.1075C3.18073 7.80691 3.65353 7.65662 4.10485 7.65662H30.2168C30.6896 7.65662 31.1409 7.80691 31.6352 8.1075C32.108 8.40808 32.5379 8.79455 32.9247 9.22396C33.3115 9.67484 33.6339 10.1472 33.8918 10.6625C34.1497 11.1778 34.2787 11.6072 34.2787 11.9722V15.9871H23.361V15.0854C23.361 14.9136 23.2966 14.7419 23.1461 14.5701C22.9957 14.3983 22.8452 14.3125 22.6733 14.3125H11.5838L32.108 19.8518C32.6668 20.1309 33.1181 20.453 33.4834 20.7536C33.8488 21.0542 34.1282 21.4406 34.2571 21.8701V27.1088C34.2571 27.5168 34.1282 27.9677 33.8703 28.44C33.6124 28.9338 33.29 29.4062 32.9032 29.8571C32.5163 30.3079 32.0865 30.6729 31.6137 30.9735C31.1409 31.2741 30.6681 31.4244 30.1953 31.4244H4.08333C3.63202 31.4244 3.15922 31.2741 2.68641 30.9735Z" /> <path d="M57.6396 31.4459C57.1668 31.4459 56.7155 31.2956 56.2212 30.995C55.7484 30.6944 55.297 30.3079 54.9102 29.8785C54.5019 29.4276 54.1795 28.9553 53.9216 28.4615C53.6637 27.9676 53.5348 27.5168 53.5348 27.1303V11.9936C53.5348 11.6286 53.6637 11.1778 53.9216 10.6839C54.1795 10.1686 54.5234 9.69629 54.9102 9.24541C55.3185 8.79453 55.7484 8.42954 56.2212 8.12895C56.694 7.82836 57.1668 7.67807 57.6396 7.67807H89.1244V14.3769H65.1616C64.9897 14.3769 64.8177 14.4627 64.6673 14.656C64.5168 14.8492 64.4309 14.9995 64.4309 15.1498V23.9741C64.4309 24.1459 64.4953 24.3177 64.6458 24.4894C64.7962 24.6612 64.9682 24.7471 65.1616 24.7471H77.4976C77.6695 24.7471 77.82 24.6612 77.9704 24.4894C78.1208 24.3177 78.1853 24.1459 78.1853 23.9741V22.9006H68.7076V16.2448H89.1029V27.1518C89.1029 27.5597 88.9739 28.0106 88.716 28.4829C88.4582 28.9768 88.1358 29.4491 87.7489 29.9C87.3621 30.3509 86.9323 30.7159 86.4595 31.0164C85.9867 31.317 85.5139 31.4673 85.0411 31.4673H57.6181L57.6396 31.4459Z" /> <path d="M110.788 31.4459L102.514 19.5083V31.4459H91.5959V7.65662H106.232L114.635 19.6801L123.038 7.65662H137.673V31.4459H126.756V19.5083L118.482 31.4459H110.766H110.788Z" /> <path d="M166.042 28.5903H152.954L151.256 31.4459H139.779L153.727 7.65662H165.29L179.194 31.4459H167.718L166.02 28.5903H166.042ZM156.693 21.913H162.281L159.508 17.0177L156.693 21.913Z" /> <path d="M48.7209 20.2383L48.0976 21.3977C47.9042 22.643 47.4958 23.9312 47.3239 25.1765C47.2594 25.6918 47.3669 26.1856 47.3239 26.5506C47.2809 26.7653 47.109 26.9156 47.109 27.1518C47.109 27.4094 47.3239 27.6456 47.3454 27.8603C47.3669 28.075 47.1305 28.2038 47.109 28.44C47.109 28.6547 47.2165 28.8265 47.238 29.0412C47.3239 30.8662 46.2063 33.5285 45.841 35.4394C45.669 36.3411 45.6261 37.3073 45.4542 38.1876C45.3037 38.9176 44.487 39.0464 43.7778 38.9605C42.8967 38.8317 43.305 38.5526 43.1116 38.1661C42.8967 37.7582 42.2949 37.6079 42.08 36.8135C41.8436 35.9761 42.3379 35.2676 42.2949 34.645C42.2734 34.28 41.9511 34.0652 41.8866 33.8076C41.7576 33.3353 41.9296 32.6482 41.8651 32.1329C41.7362 31.1023 41.0055 29.9644 40.898 28.9338C40.855 28.5473 40.6616 27.2162 40.6616 26.9585C40.6616 26.7224 40.8765 26.5291 40.8765 26.2715C40.812 24.2533 39.9094 21.6983 39.7805 19.5942C39.716 18.4133 40.2532 16.6742 40.3392 15.4074C40.3607 14.9351 40.3177 14.4413 40.3392 13.9689C39.7589 14.2266 39.9739 14.7418 39.8664 15.1927C39.673 16.116 39.1142 17.1895 39.0068 18.1127C38.8778 19.2721 39.8235 20.1309 39.7805 21.3118C39.759 22.0418 39.0283 21.3118 39.1143 20.8609C38.8134 20.7965 38.8563 21.0112 38.8993 21.2045C39.0068 21.7197 39.6515 21.7197 39.544 22.3639C38.2331 22.4712 37.6098 21.3762 37.5454 20.3242C37.4379 17.9195 37.7603 15.5363 37.8033 13.1745C37.8033 12.5089 38.2331 11.3066 38.319 10.5766C38.405 9.67482 38.3405 8.49395 38.8133 7.6566C39.5226 6.38985 42.0585 6.51867 42.6173 5.3378C43.0041 4.52192 42.0156 4.00663 41.9296 3.40545C41.8866 3.0834 42.037 2.86869 42.037 2.61105C42.037 2.43928 41.9296 2.28899 41.9296 2.11723C41.8866 1.23694 42.209 0.549886 43.1116 0.206359C44.2077 -0.22305 45.2392 0.0131258 45.8625 0.957825C46.5502 1.96694 45.9485 1.98841 45.9914 2.7184C45.9914 2.91163 46.1848 3.10487 46.1848 3.2981C46.1634 3.72751 45.6261 3.89927 45.5616 4.30721C45.4112 5.25191 46.2493 5.85308 47.1305 6.17514C48.1406 6.51867 49.0862 6.32543 49.6664 7.35602C50.2467 8.3866 50.0533 9.97541 50.1608 11.0919C50.3327 12.6592 50.6765 13.8186 50.6121 15.4718C50.5906 16.0945 50.3112 17.1895 50.3757 17.7692C50.4187 18.1127 50.784 18.263 50.7195 18.6495C50.6766 18.9286 50.2682 19.0574 50.1823 19.2721C50.0748 19.5727 50.2037 20.0665 50.1392 20.4315C50.0103 21.14 49.516 21.913 48.6778 21.9989C47.6678 22.0847 48.6349 21.3118 48.7209 20.9253C48.7639 20.7106 48.7423 20.5174 48.7423 20.3027L48.7209 20.2383ZM48.5059 18.7568C48.9788 18.7139 49.0862 18.2415 49.0647 17.9195C49.0002 16.9962 48.5704 16.0301 48.42 15.1283C48.3555 14.7418 48.0546 13.4536 48.0546 13.4536C48.0546 13.4536 47.7967 13.3892 47.8612 13.883L48.5274 18.7568H48.5059ZM44.1002 32.1114C44.0787 31.8967 44.1862 31.682 44.2077 31.4673C44.2936 30.3294 44.3366 29.492 44.3151 28.3756C44.2936 26.5291 44.4011 24.6612 44.2077 22.8362C43.9928 22.8791 44.0142 23.0509 43.9928 23.1797C43.8423 23.738 43.6274 24.7256 43.5629 25.2838C43.4984 25.8421 43.6919 26.25 43.6704 26.7653C43.6489 27.2376 43.434 28.0106 43.4555 28.44C43.4555 28.7406 43.7563 29.2559 43.7778 29.6423C43.8423 30.3938 43.4984 31.5532 44.1002 32.09V32.1114Z" /> </g>
+</defs></svg>
+
+<div class="wrap">
+  <div class="bar">
+    <a href="./" aria-label="Sigma"><svg viewBox="0 0 180 39"><use href="#wm"/></svg></a>
+    <a href="https://lk.sigma-network.org">Личный кабинет</a>
+  </div>
+
+  <main class="grid">
+    <section aria-labelledby="t">
+      <h1 class="disp" id="t">7 дней<b>за 1&nbsp;₽</b></h1>
+      <p class="lede">Проверьте Sigma на своём интернете. Понравится, останетесь. Нет, ничего не спишется само.</p>
+      <ul class="why">
+        <li>Соединение зашифровано, ваш адрес скрыт</li>
+        <li>Свои серверы в 50 странах, смена в один тап</li>
+        <li>Нейросети, игры и видео работают как надо</li>
+        <li>Телефон, компьютер и телевизор по одной подписке</li>
+        <li>Живая поддержка, отвечают люди</li>
+      </ul>
+    </section>
+
+    <form class="panel" id="order" novalidate>
+      <p class="step mono">Шаг 1 из 2</p>
+      <h2>Подключение</h2>
+      <p class="sub">Выберите срок и куда прислать доступ. Остальное сделаем сами.</p>
+
+      <fieldset>
+        <legend>Срок</legend>
+        <label class="opt"><input type="radio" name="tariff" value="Защищённое соединение · 7 дней" data-price="1 ₽" checked>
+          <b>7 дней</b><small>Проверить, что работает у вашего провайдера</small><span class="pr">1&nbsp;₽</span></label>
+        <label class="opt"><input type="radio" name="tariff" value="Защищённое соединение · 1 месяц" data-price="200 ₽">
+          <b>1 месяц</b><small>Попробовать и решить</small><span class="pr">200&nbsp;₽</span></label>
+        <label class="opt"><input type="radio" name="tariff" value="Защищённое соединение · 3 месяца" data-price="520 ₽">
+          <b>3 месяца</b><small>Не продлевать каждый месяц</small><span class="pr">520&nbsp;₽<i>173 ₽ в месяц</i></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Куда прислать ссылку на оплату</legend>
+        <div class="seg">
+          <button type="button" data-ct="email" aria-pressed="true">Почта</button>
+          <button type="button" data-ct="telegram" aria-pressed="false">Telegram</button>
+        </div>
+        <label class="field"><span class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Адрес почты</span>
+          <input id="contact" type="email" inputmode="email" autocomplete="email" placeholder="you@mail.ru" required></label>
+        <p class="err" id="err" role="alert"></p>
+      </fieldset>
+
+      <button class="pay" id="pay" type="submit">Оплатить 1 ₽</button>
+      <p class="fine">Оплата картой или СБП. Доступ открывается сразу после оплаты.</p>
+    </form>
+  </main>
+</div>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 class="disp">Вопросы</h2>
+    <div class="qa">
+      <details><summary>На чём работает?</summary><p>iPhone, Android, Windows, macOS и телевизоры. Приложения и инструкции лежат в личном кабинете, настройка занимает пару минут.</p></details>
+      <details><summary>Сколько устройств?</summary><p>Телефон, компьютер и телевизор одновременно по одной подписке.</p></details>
+      <details><summary>Что если не заработает у меня?</summary><p>Напишите в поддержку, подберём страну и настройки под вашего провайдера. Если решить не получится, вернём деньги за неиспользованный период.</p></details>
+      <details><summary>Как оплатить?</summary><p>Картой или через СБП. Ссылку пришлём в Telegram или на почту сразу после заявки.</p></details>
+      <details><summary>Что будет, когда срок кончится?</summary><p>Ничего не спишется само. Напомним заранее и пришлём ссылку: продлевать или нет, решаете вы.</p></details>
+    </div>
+    <p class="copy mono">© 2026 Sigma. Защищённое соединение.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var form=document.getElementById("order"),pay=document.getElementById("pay"),inp=document.getElementById("contact"),
+      err=document.getElementById("err"),ct="email";
+  function price(){return form.querySelector("input[name=tariff]:checked").dataset.price}
+  function label(){pay.textContent=(ct==="telegram"?"Продолжить в Telegram · ":"Оплатить ")+price()}
+  form.addEventListener("change",label);
+  form.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){
+    ct=b.dataset.ct;
+    form.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    inp.closest(".field").hidden=ct==="telegram";err.textContent="";label();
+  })});
+  form.addEventListener("submit",function(e){
+    e.preventDefault();err.textContent="";inp.removeAttribute("aria-invalid");
+    var contact=inp.value.trim();
+    if(ct==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)){
+      inp.setAttribute("aria-invalid","true");err.textContent="Проверьте адрес почты: на него придёт ссылка.";inp.focus();return;
+    }
+    pay.disabled=true;
+    // shortcut: поля запроса сняты с живой страницы /l/start (slug, tariff по имени, contactType, contact, terms);
+    // точные значения contactType сверить с бэкендом при переносе в личный кабинет.
+    fetch("/api/public/order",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({slug:"start",tariff:form.tariff.value,contactType:ct,contact:ct==="email"?contact:"",terms:true})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.error||"");return j})})
+      .then(function(j){var u=j.payUrl||j.tgUrl;if(!u)throw new Error("");location.href=u})
+      .catch(function(x){pay.disabled=false;err.textContent=x.message||"Не получилось оформить. Попробуйте ещё раз или напишите в поддержку."});
+  });
+  label();
+})();
+</script>
+</body>
+</html>
