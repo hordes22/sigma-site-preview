@@ -81,6 +81,12 @@ button{font:inherit;color:inherit}
 .btn{max-width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 28px;border-radius:30px;border:0;cursor:pointer;font:600 18px/1.1 var(--sans);text-align:center;transition:transform .15s var(--ease),background .15s,color .15s}
 .btn svg{width:20px;height:20px}
 .btn:active{transform:scale(.97)}
+.btn .bt{display:grid;gap:4px;text-align:left}
+.btn .bt b{font-weight:600}
+.btn .bt small{font:500 12px/1 var(--mono);opacity:.8}
+.btn .bt i{font-style:normal;font-family:"Segoe UI Symbol",Arial,sans-serif;letter-spacing:1px}
+/* на Android оценка уже стоит на кнопке, отдельная плашка не нужна */
+html[data-os=android] .go .gp,html[data-os=android] .one-rub .gp{display:none}
 .b-white{background:#fff;color:var(--ink)}
 .b-white:hover{background:var(--lime)}
 .b-lime{background:var(--lime);color:var(--ink)}
@@ -368,12 +374,12 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
 
       <div class="go">
         <div class="one">
-          <a class="btn b-white" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать в Google Play</a>
+          <a class="btn b-white" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><span class="bt"><b>Установить из Google Play</b><small><span class="gp-r">5,0</span> <i aria-hidden="true">★★★★★</i> оценка в магазине</small></span></a>
           <a class="btn b-white" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
           <a class="btn b-white" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
         </div>
         <p class="note mono">7 дней за 1 ₽ · дальше от 147 ₽ в месяц</p>
-        <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b>5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
+        <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b class="gp-r">5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
         <p class="alt"><span>Другое устройство:</span>
           <a data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">Android</a>
           <a data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Windows</a>
@@ -489,12 +495,15 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
 <section class="sec paper" id="reviews">
   <div class="wrap">
     <p class="tag mono">Отзывы из Google Play</p>
-    <h2 class="disp" data-fit>5,0 в Google Play</h2>
+    <h2 class="disp" data-fit><span class="gp-r">5,0</span> в Google Play</h2>
     <div class="stars" aria-hidden="true">★★★★★</div>
-    <ul class="revs">
+    <ul class="revs" id="revs">
       <li><p>«Топ приложение, топ сервис, топ цена. Лучше ничего не находил 🔥»</p><span class="mono">Ансар Ибахиев · 1 декабря 2026</span></li>
+      <li><p>«Класс, спасибо! В РФ работает»</p><span class="mono">Калыний Александр · 30 ноября 2026</span></li>
+      <li><p>«А мне понравилось! летает»</p><span class="mono">Кирилл Жихарев · 30 ноября 2026</span></li>
       <li><p>«Отличный сервис. Большой выбор локаций. БС, ИИ, Ютуб, ТГ и прочее.»</p><span class="mono">Владимир Т (Vovii) · 30 ноября 2026</span></li>
       <li><p>«Отличный сервис, быстро и стабильно работает!»</p><span class="mono">Mac Millan · 19 ноября 2026</span></li>
+      <li><p>«Топ»</p><span class="mono">Кирилл Тамбов · 11 октября 2026</span></li>
     </ul>
     <a class="more" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp">Все отзывы в Google Play</a>
   </div>
@@ -507,10 +516,10 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
     <div class="one-rub">
       <div class="n disp" data-fit>1&nbsp;₽</div>
       <div class="t">Первая неделя</div>
-      <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b>5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
+      <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b class="gp-r">5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
       <p>Семь дней полного доступа: все серверы, все устройства. Понравится, выберете тариф в приложении.</p>
       <div class="one">
-        <a class="btn b-lime" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Начать в Google Play</a>
+        <a class="btn b-lime" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><span class="bt"><b>Установить из Google Play</b><small><span class="gp-r">5,0</span> <i aria-hidden="true">★★★★★</i> оценка в магазине</small></span></a>
         <a class="btn b-lime" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
         <a class="btn b-lime" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
       </div>
@@ -554,12 +563,12 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
     <h2 class="disp" data-fit="400">Включайте</h2>
     <div class="go">
       <div class="one">
-        <a class="btn b-white" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать в Google Play</a>
+        <a class="btn b-white" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><span class="bt"><b>Установить из Google Play</b><small><span class="gp-r">5,0</span> <i aria-hidden="true">★★★★★</i> оценка в магазине</small></span></a>
         <a class="btn b-white" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
         <a class="btn b-white" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
       </div>
       <p class="note mono">7 дней за 1 ₽</p>
-      <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b>5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
+      <a class="gp" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp" aria-label="Оценка 5,0 в Google Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><b class="gp-r">5,0</b><i aria-hidden="true">★★★★★</i>Google Play</a>
     </div>
 
     <footer class="foot">
@@ -588,7 +597,7 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
 
 <!-- Нижняя панель (только телефон): одна кнопка под устройство -->
 <div class="dock one" id="dock">
-  <a class="btn b-lime" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>Попробовать за 1 ₽</a>
+  <a class="btn b-lime" data-p="android" href="https://play.google.com/store/apps/details?id=cfd.trafanet.vpn.sigma.gp" target="_blank" rel="noopener" data-ym-goal="download_android_gp"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><span class="bt"><b>Установить из Google Play</b><small><span class="gp-r">5,0</span> <i aria-hidden="true">★★★★★</i> оценка в магазине</small></span></a>
   <a class="btn b-lime" data-p="windows" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
   <a class="btn b-lime" data-p="ios" href="https://vps-hoster.top/oformlenie/" data-ym-goal="lk_register_click">Попробовать за 1 ₽</a>
 </div>
@@ -664,6 +673,20 @@ html[data-os=android] .plat[data-p=android] em,html[data-os=windows] .plat[data-
     if(!a)return;
     try{if(typeof window.ym==="function"&&window.__ymCounter)window.ym(window.__ymCounter,"reachGoal",a.getAttribute("data-ym-goal"))}catch(err){}
   },true);
+
+  /* ── Оценка и отзывы из Google Play: gp-reviews.php на сервере обновляет их сам раз в 6 часов.
+        Нет ответа (или страница открыта не с сервера) — остаются вшитые в разметку. ── */
+  fetch("gp-reviews.php").then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.ok||!j.reviews||!j.reviews.length)return;
+    if(/^[1-5],[0-9]$/.test(j.rating))$(".gp-r").forEach(function(e){e.textContent=j.rating});
+    var ul=document.getElementById("revs");ul.textContent="";
+    j.reviews.forEach(function(r){
+      var li=document.createElement("li"),p=document.createElement("p"),s=document.createElement("span");
+      p.textContent="«"+r.text+"»";s.className="mono";
+      s.textContent=r.name+" · "+new Date(r.ts*1000).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(/\s*г\.$/,"");
+      li.appendChild(p);li.appendChild(s);ul.appendChild(li);
+    });
+  }).catch(function(){});
 
   /* ── Счётчик канала (свой эндпоинт /tg-subs.php, кеш 6 часов) ── */
   var KEY="tg_subs_v2",TTL=6*3600*1000,el=document.querySelector(".subs");
